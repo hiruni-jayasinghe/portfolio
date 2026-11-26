@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiruni Jayasinghe</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Hiruni Jayasinghe: GTM engineering, Clay enrichment, list building and outbound campaigns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo">HJ</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">GTM Engineer · Clay &amp; AI Automation</p>
+      <h1>Hiruni Jayasinghe</h1>
+      <p class="lead">I build Clay tables, enrichment waterfalls and AI research agents that turn raw company lists into verified, signal-backed outbound.</p>
+      <div class="badges">
+        <span class="badge">Clay Certified · Automated Outbound</span>
+        <span class="badge">Clay Cohort 7 Graduate</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Contact me</a>
+        <a class="btn btn-ghost" href="Hiruni-Jayasinghe-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </section>
+
+    <!-- 2. KEY RESULTS (all figures from the campaign screenshots below) -->
+    <section class="wrap results">
+      <div class="stat">
+        <span class="num">1,426</span>
+        <span class="label">prospects contacted across 3 outbound campaigns</span>
+      </div>
+      <div class="stat">
+        <span class="num">10</span>
+        <span class="label">positive replies from those campaigns</span>
+      </div>
+      <div class="stat">
+        <span class="num">≤2%</span>
+        <span class="label">bounce rate on every campaign</span>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS -->
+    <section id="projects" class="section wrap">
+      <h2>Projects</h2>
+
+      <!-- Project 1 -->
+      <article class="project">
+        <div class="project-head">
+          <span class="tag">Clay</span>
+          <h3>Finding and researching target companies in Clay</h3>
+        </div>
+        <dl class="facts">
+          <div><dt>Goal</dt><dd>Build a list of B2B companies that have a real reason to buy right now, and know enough about each one to write a relevant first email.</dd></div>
+        </dl>
+
+        <h4 class="steps-title">How I built it, table by table</h4>
+        <ol class="steps">
+          <li>
+            <h5>Found the companies with my own signal agent</h5>
+            <p>Before opening Clay, I ran <strong>Company Signal Scan</strong>, the Claude Code agent I built (project 4), over a list of companies. It kept only companies with a recent buying signal, such as hiring for RevOps, a new senior leader, fast headcount growth or new funding, and saved a proof link for each one. It found <strong>31 companies</strong>, which I exported as <code>signal_qualified_companies.csv</code>.</p>
+            <div class="gallery">
+              <img src="assets/clay-signals-techstack.jpg" alt="Signal Details and Proof Link columns from my signal agent, next to the Clay enrichments" loading="lazy">
+            </div>
+          </li>
+          <li>
+            <h5>Brought everything into one Clay workbook</h5>
+            <p>The workbook has five tables: three account exports (<strong>T-1, T-2, T-3</strong>), the <strong>signal-qualified companies</strong> from step 1, and a <strong>People table</strong> for contacts. The overview shows which CSV feeds which table.</p>
+            <div class="gallery">
+              <img src="assets/clay-workbook.jpg" alt="Clay workbook overview: five CSV imports feeding five tables" loading="lazy">
+            </div>
+          </li>
+          <li>
+            <h5>Checked that every account is B2B</h5>
+            <p>T-1, T-2 and T-3 hold 100 companies with their LinkedIn page, country, annual revenue and last funding date. A <strong>Claygent</strong> column reads each company and labels its business model. A formula turns that label into a simple <strong>Is B2B: Yes / No</strong> column, so anything that isn't B2B can be filtered out.</p>
+            <div class="gallery">
+              <img src="assets/clay-t1-b2b-check.jpg" alt="T-1: firmographics, Claygent business model and Is B2B formula" loading="lazy">
+              <img src="assets/clay-t2-b2b-check.jpg" alt="T-2: the same B2B check on a second account export" loading="lazy">
+            </div>
+          </li>
+          <li>
+            <h5>Cleaned the company names and domains</h5>
+            <p>In the signal table, Clay's normalise actions tidy each company name and website domain, so every later lookup matches the right company. Employee count and company type sit next to them.</p>
+            <div class="gallery">
+              <img src="assets/clay-signals-normalize.jpg" alt="Normalised company names and domains in the signal_qualified_companies table" loading="lazy">
+            </div>
+          </li>
+          <li>
+            <h5>Researched each company</h5>
+            <ul class="enrich">
+              <li><strong>BuiltWith</strong> pulls the full website tech stack (for example 228 technologies), and a formula lists their names.</li>
+              <li><strong>Claygent: GTM Tools</strong> finds the sales and marketing tools they use, such as Salesforce, HubSpot or ZoomInfo.</li>
+              <li><strong>OpenAI: Fundraising Mention</strong> answers Y or N: is there news of the company raising money?</li>
+              <li><strong>Claygent: Top RevOps Signal</strong> writes the strongest reason to reach out, for example "Hiring for RevOps Analyst", "+21.8% YoY headcount" or "$525M financing".</li>
+            </ul>
+            <div class="gallery">
+              <img src="assets/clay-signals-revops.jpg" alt="GTM Tools, Fundraising Mention and Top RevOps Signal columns" loading="lazy">
+            </div>
+          </li>
+          <li>
+            <h5>Passed the companies on to find contacts</h5>
+            <p>The People table holds 65 contacts at these companies. Project 2 shows how I found and checked their emails.</p>
+          </li>
+        </ol>
+
+        <dl class="facts">
+          <div><dt>Tools</dt><dd>Company Signal Scan (my Claude Code agent), Clay, Claygent, BuiltWith, OpenAI, Clay formulas</dd></div>
+          <div><dt>Result</dt><dd>31 companies, each with a verified buying signal, a proof link, its tech stack and its GTM tools, so every first email can open with a real reason.</dd></div>
+        </dl>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project">
+        <div class="project-head">
+          <span class="tag">Clay</span>
+          <h3>Contact list building with an email waterfall</h3>
+        </div>
+        <dl class="facts">
+          <div><dt>Goal</dt><dd>Find a deliverable work email for decision-makers at the qualified accounts without wasting credits.</dd></div>
+          <div><dt>Process</dt><dd>Built a people table and a conditional waterfall: each provider only runs if the previous one found nothing valid. Every found email is validated before moving on, then merged into one Work Email column and verified again, ending in a clear valid / valid-risky label.</dd></div>
+          <div><dt>Tools</dt><dd>Clay, Findymail, Hunter, Enrow, Dropcontact, LeadMagic, SMARTe</dd></div>
+          <div><dt>Result</dt><dd>A 65-contact people table where every email carries a validity status, so risky addresses can be held back before sending.</dd></div>
+        </dl>
+        <p class="note">Prospect email addresses are blurred for privacy.</p>
+        <div class="gallery">
+          <img src="assets/clay-email-waterfall-1.jpg" alt="Email waterfall: Findymail then Hunter, each with a validation step" loading="lazy">
+          <img src="assets/clay-email-waterfall-2.jpg" alt="Later waterfall steps that only run when earlier providers fail" loading="lazy">
+          <img src="assets/clay-email-final.jpg" alt="Merged Work Email column with final verification and validity label" loading="lazy">
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project">
+        <div class="project-head">
+          <span class="tag">Outbound</span>
+          <h3>Outbound campaign results</h3>
+        </div>
+        <dl class="facts">
+          <div><dt>Goal</dt><dd>Run cold email campaigns for client offers while keeping lists clean and sending domains healthy.</dd></div>
+          <div><dt>Process</dt><dd>Sourced targeted prospect lists, managed the campaign inboxes and monitored lead quality.</dd></div>
+          <div><dt>Tools</dt><dd>Apollo, Clay, Instantly</dd></div>
+          <div><dt>Result</dt><dd>3,357 emails to 1,426 prospects, 10 positive replies and a bounce rate between 0.9% and 2%. Best reply rate: 3.9% (Campaign 2).</dd></div>
+        </dl>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Campaign</th><th>Prospects</th><th>Emails</th><th>Reply rate</th><th>Positive replies</th><th>Bounce</th></tr></thead>
+            <tbody>
+              <tr><td>Campaign 1</td><td>222</td><td>222</td><td>1.4%</td><td>2</td><td>0.9%</td></tr>
+              <tr><td>Campaign 2</td><td>330</td><td>642</td><td>3.9%</td><td>3</td><td>2%</td></tr>
+              <tr><td>Campaign 3</td><td>874</td><td>2,493</td><td>1.7%</td><td>5</td><td>1.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gallery">
+          <img src="assets/campaign-1.jpg" alt="Campaign 1 analytics" loading="lazy">
+          <img src="assets/campaign-2.jpg" alt="Campaign 2 analytics" loading="lazy">
+          <img src="assets/campaign-3.jpg" alt="Campaign 3 analytics" loading="lazy">
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project">
+        <div class="project-head">
+          <span class="tag">AI agent</span>
+          <h3>Company Signal Scan: an AI buying-signal agent</h3>
+        </div>
+        <dl class="facts">
+          <div><dt>Goal</dt><dd>Replace slow manual research before a campaign with an agent that says whether a B2B company is showing buying signals right now.</dd></div>
+          <div><dt>Process</dt><dd>Built a Claude Code agent that checks hiring, funding, leadership changes, expansion, tool adoption and press. It only counts recent, verified signals and attaches a proof link to each one. Works on one company or a whole CSV.</dd></div>
+          <div><dt>Tools</dt><dd>Claude Code, Exa, GitHub</dd></div>
+          <div><dt>Result</dt><dd>A public, MIT-licensed tool I use to qualify lead lists before outreach. It found the 31 companies in project 1.</dd></div>
+        </dl>
+        <a class="link" href="https://github.com/hiruni-jayasinghe/company-signal-scan" target="_blank" rel="noopener">View on GitHub →</a>
+        <div class="gallery">
+          <img src="assets/signal-scan-repo.jpg" alt="company-signal-scan GitHub repository" loading="lazy">
+          <img src="assets/signal-scan-readme.jpg" alt="README listing the signals the agent checks" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. SKILLS & TOOLS -->
+    <section id="skills" class="section wrap">
+      <h2>Skills &amp; tools</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h4>List building &amp; enrichment</h4>
+          <ul class="chips"><li>Clay</li><li>Claygent</li><li>Apollo</li><li>BuiltWith</li><li>Findymail</li><li>Hunter</li><li>Enrow</li><li>Dropcontact</li><li>LeadMagic</li><li>SMARTe</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Outbound</h4>
+          <ul class="chips"><li>Instantly</li><li>Inbox management</li><li>Signal-based targeting</li><li>Lead quality checks</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>AI &amp; automation</h4>
+          <ul class="chips"><li>Claude Code</li><li>OpenAI</li><li>Exa</li><li>Prompt testing</li><li>GitHub</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Data &amp; analysis</h4>
+          <ul class="chips"><li>Python</li><li>R</li><li>SQL</li><li>Excel</li><li>SPSS</li><li>Minitab</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section id="experience" class="section wrap">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Jul 2026 – Present</span>
+          <h3>AI Research Assistant · Stealth <small>(Toronto, remote)</small></h3>
+          <p>Build automations with Claude Code, evaluate AI tools and workflows, and document reusable prompts and methods.</p>
+        </li>
+        <li>
+          <span class="when">Apr 2024 – Present</span>
+          <h3>Business Strategist · Upwork <small>(part-time, remote)</small></h3>
+          <p>Lead GTM planning and outreach for fintech startup clients and build the automation workflows behind it.</p>
+        </li>
+        <li>
+          <span class="when">Jan 2026 – Jun 2026</span>
+          <h3>Outbound Manager · Chrysales <small>(Berlin, remote)</small></h3>
+          <p>Sourced prospect lists for client campaigns, managed campaign inboxes, monitored lead quality and aligned outbound with the CEO's GTM strategy.</p>
+        </li>
+        <li>
+          <span class="when">Oct 2025 – Jan 2026</span>
+          <h3>GTM Intern · Chrysales <small>(remote)</small></h3>
+          <p>Built prospect lists in Apollo and Clay and set up sending inboxes in Instantly.</p>
+        </li>
+        <li>
+          <span class="when">Jan 2022 – Jul 2023</span>
+          <h3>Junior Executive · PMF Finance PLC</h3>
+          <p>Verified loan and leasing documentation, including KYC, and compiled portfolio reports for management.</p>
+        </li>
+        <li>
+          <span class="when">Feb 2021 – Dec 2021</span>
+          <h3>Intern · People's Bank</h3>
+          <p>Supported branch operations with a focus on accuracy and compliance.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. EDUCATION & CERTIFICATIONS -->
+    <section id="education" class="section wrap">
+      <h2>Education &amp; certifications</h2>
+      <div class="edu">
+        <div class="edu-card">
+          <span class="when">2023 – 2027</span>
+          <h3>BSc (Hons) Statistics and Operations Research</h3>
+          <p>University of Peradeniya. Statistical modelling, data analysis and optimisation.</p>
+        </div>
+        <div class="edu-card cert">
+          <img src="assets/cert-clay-automated-outbound.jpg" alt="Clay University Automated Outbound Certification badge" loading="lazy">
+          <div>
+            <h3>Automated Outbound Certification</h3>
+            <p>Clay University</p>
+          </div>
+        </div>
+        <div class="edu-card cert">
+          <img src="assets/cert-clay-cohort.jpg" alt="Clay Cohort AI Skills graduate badge" loading="lazy">
+          <div>
+            <h3>Clay Cohort 7 Graduate</h3>
+            <p>Clay AI Skills Cohort</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="section wrap contact">
+      <h2>Let's talk</h2>
+      <p class="email">hjayasinghe764@gmail.com</p>
+      <div class="cta">
+        <button class="btn btn-primary" id="copy-email" type="button">Copy email</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/hiruni-jayasinghe" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">© 2026 Hiruni Jayasinghe</footer>
+
+  <!-- Lightbox for enlarging screenshots -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <img src="" alt="">
+    <button class="lb-next" aria-label="Next">›</button>
+    <p class="lb-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

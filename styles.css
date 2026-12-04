@@ -215,3 +215,15 @@ code { font-size: .88em; background: var(--bg-alt); border: 1px solid var(--line
 .btn:focus-visible, a:focus-visible, .gallery img:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 760px) { .steps > li { padding-left: 42px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .gallery img { transition: none; } }
+
+/* ---------- Signal engine pipeline + sample output ---------- */
+.flow { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0 8px; padding: 0; counter-reset: f; }
+.flow li { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; counter-increment: f; position: relative; }
+.flow li::before { content: counter(f); position: absolute; top: 12px; right: 14px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.flow b { display: block; color: var(--accent); font-size: 15px; margin-bottom: 4px; }
+.flow span { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.sample { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 24px 0 8px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+.sample code { background: none; padding: 0; border: 0; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+
+.sample + .note { margin-bottom: 18px; }
+@media (max-width: 640px) { .flow { grid-template-columns: repeat(2, 1fr); } }

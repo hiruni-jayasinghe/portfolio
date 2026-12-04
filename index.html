@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hiruni Jayasinghe</title>
   <meta name="claude:viewport-fit-sides" content="cover">
-  <meta name="description" content="Hiruni Jayasinghe: GTM engineering, Clay enrichment, list building and AI research agents.">
+  <meta name="description" content="Hiruni Jayasinghe: GTM engineering, ABM signal research, Clay enrichment and AI agents.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
     <section class="hero wrap">
       <p class="eyebrow">GTM Engineer · Clay &amp; AI Automation</p>
       <h1>Hiruni Jayasinghe</h1>
-      <p class="lead">I build Clay tables, enrichment waterfalls and AI research agents that turn raw company lists into verified, signal-backed outbound.</p>
+      <p class="lead">I build AI signal engines and Clay workflows that turn long account lists into a short list of companies worth reaching out to, each with a real, recent reason.</p>
       <div class="badges">
         <span class="badge">Clay Certified · Automated Outbound</span>
         <span class="badge">Clay Cohort 7 Graduate</span>
@@ -46,73 +46,96 @@
     <section id="projects" class="section wrap">
       <h2>Projects</h2>
 
-      <!-- Project 1 -->
+      <!-- Project 1: ABM Signal Engine -->
       <article class="project">
         <div class="project-head">
-          <span class="tag">Clay</span>
-          <h3>31 companies, each with a real reason to email them now</h3>
+          <span class="tag">AI agent · Open source</span>
+          <h3>ABM Signal Engine: which accounts to go after this quarter, and why</h3>
         </div>
         <dl class="facts">
-          <div><dt>Goal</dt><dd>Most lead lists are just names. I wanted a short list of B2B companies that had a reason to buy right now, with enough detail on each one to write a first line that is true about them, not a template.</dd></div>
+          <div><dt>Problem</dt><dd>An ABM client hands over around a thousand accounts that all fit the ICP on paper. Sales can't work a thousand accounts well. The real question is which ones to go after first, and what to say to them. Doing that research by hand doesn't scale, and generic AI research brings back old news and mixes up companies with similar names.</dd></div>
+          <div><dt>What I built</dt><dd>A Claude Code agent plus a set of Python scripts, run as one pipeline. It finds dated buying signals for every account, checks each one, scores the accounts into A, B and C tiers, and hands a ranked shortlist to a person to approve.</dd></div>
         </dl>
 
-        <h4 class="steps-title">What I did, and why</h4>
+        <ol class="flow">
+          <li><b>Intake</b><span>Client's competitors, tools they work with, buyer titles</span></li>
+          <li><b>Exa</b><span>Funding, leadership, expansion, press, careers pages, Reddit</span></li>
+          <li><b>Apify</b><span>LinkedIn job posts: which tools they use, who they hire</span></li>
+          <li><b>Verify</b><span>Python checks every date and proof link, removes duplicates</span></li>
+          <li><b>Score</b><span>Weighted and time-decayed, tiered A / B / C</span></li>
+          <li><b>Approve</b><span>A person signs off, then signals are saved to Supabase</span></li>
+        </ol>
+
+        <h4 class="steps-title">Decisions I made, and why</h4>
         <ol class="steps">
           <li>
-            <h5>Started with buying signals, not with Clay</h5>
-            <p>A company with no reason to buy is a wasted email, however good the copy is. So before enriching anything, I ran <strong>Company Signal Scan</strong>, the agent I built (project 3), over the list. It kept a company only if it showed a recent signal, such as hiring for RevOps, a new senior leader, fast headcount growth or new funding, and it saved a proof link for each one. <strong>31 companies</strong> passed.</p>
-            <div class="gallery">
-              <img src="assets/clay-signals-techstack.jpg" alt="Signal Details and Proof Link columns from my signal agent, next to the Clay enrichments" loading="lazy">
-            </div>
+            <h5>AI researches, code decides</h5>
+            <p>AI is good at finding and reading evidence. It is not reliable at doing the same check thousands of times in exactly the same way. So every rule (is this date in the window, does this link load, is this a duplicate, what is this account's score) is a Python script. The same list always gives the same shortlist, and every signal comes out with a status saying why it was kept or rejected.</p>
           </li>
           <li>
-            <h5>Kept everything in one place</h5>
-            <p>The three account exports, the 31 signal companies and the contacts all sit in one Clay workbook. That way every contact can be traced back to its company and the signal behind it.</p>
-            <div class="gallery">
-              <img src="assets/clay-workbook.jpg" alt="Clay workbook overview: five CSV imports feeding five tables" loading="lazy">
-            </div>
+            <h5>Proof or it doesn't count</h5>
+            <p>Every signal needs a link a person can click. Results must match the company's domain, a known leader, or its location and industry, so look-alike names such as "Cold Labs" and "CoLabs" don't get mixed up.</p>
           </li>
           <li>
-            <h5>Removed companies that don't fit</h5>
-            <p>The account exports held 100 companies, and not all of them sold to businesses. An AI column (<strong>Claygent</strong>) reads each company and labels its business model, and a formula turns that label into a plain <strong>Is B2B: Yes / No</strong>. Anything marked No drops out before any more work is spent on it.</p>
-            <div class="gallery">
-              <img src="assets/clay-t1-b2b-check.jpg" alt="T-1: firmographics, Claygent business model and Is B2B formula" loading="lazy">
-              <img src="assets/clay-t2-b2b-check.jpg" alt="T-2: the same B2B check on a second account export" loading="lazy">
-            </div>
+            <h5>Job posts show the tools a company really uses</h5>
+            <p>A job post asking for experience with a competitor's tool is the strongest reason to reach out. Apify pulls LinkedIn job posts, which normal web search can't list reliably. Which tools count is set per client in one config file, so the same engine works for any product.</p>
           </li>
           <li>
-            <h5>Cleaned names and domains first</h5>
-            <p>A name like "Acme Inc." or a domain like "www.acme.io/" can make a later lookup match the wrong company. So I tidied every name and domain before any research ran, which keeps the results that follow tied to the right business.</p>
-            <div class="gallery">
-              <img src="assets/clay-signals-normalize.jpg" alt="Normalised company names and domains in the signal_qualified_companies table" loading="lazy">
-            </div>
+            <h5>Reddit for honest pain points</h5>
+            <p>Employees and customers talk openly on Reddit about clunky tools and slow processes. The engine searches Reddit through the Exa MCP, so it needs no Reddit API and costs nothing extra. Each thread goes through the same date and link checks.</p>
           </li>
           <li>
-            <h5>Found something to say to each one</h5>
-            <p>For each company I pulled four things a first email can actually use:</p>
-            <ul class="enrich">
-              <li><strong>What their website runs on</strong> (BuiltWith). For one company that was 228 technologies.</li>
-              <li><strong>The sales tools they already pay for</strong>, such as Salesforce, HubSpot or ZoomInfo.</li>
-              <li><strong>Whether they have raised money recently</strong>, as a simple Yes or No.</li>
-              <li><strong>The single best reason to reach out</strong>, written as one short line, for example "Hiring for RevOps Analyst", "+21.8% YoY headcount" or "$525M financing".</li>
-            </ul>
-            <div class="gallery">
-              <img src="assets/clay-signals-revops.jpg" alt="GTM Tools, Fundraising Mention and Top RevOps Signal columns" loading="lazy">
-            </div>
-          </li>
-          <li>
-            <h5>Handed over to contact finding</h5>
-            <p>I then found 65 decision-makers at these companies. Project 2 shows how I got and checked their emails.</p>
+            <h5>Cheap, with a person in the loop</h5>
+            <p>A 1,000-account run costs a few dollars. Any paid step shows its volume and waits for a yes. Claude flags doubtful accounts, but a person approves every account before it goes anywhere.</p>
           </li>
         </ol>
 
+        <pre class="sample"><code>## 1. Northwind Analytics: tier A, score 11.11
+- funding (2026-10-02): Raised $28M Series B
+- leadership_change (2026-08-15): Jordan Lee joined as VP Marketing
+- technographic_competitor (2026-11-20): Job post asks for Tableau
+- hiring (live page): 6 open roles on careers page</code></pre>
+        <p class="note">Sample output from the made-up test data in the repo. Of 24 raw signals, the checker kept 15 and rejected the stale, undated, duplicate and look-alike ones.</p>
+
         <dl class="facts">
-          <div><dt>Tools</dt><dd>Company Signal Scan (my Claude Code agent), Clay, Claygent, BuiltWith, OpenAI, Clay formulas</dd></div>
-          <div><dt>Result</dt><dd>31 companies, each with a proof-backed reason to reach out and a clear picture of the tools they use, so the first email can open with something true about them.</dd></div>
+          <div><dt>Tools</dt><dd>Claude Code, Exa MCP, Apify, Python, Supabase</dd></div>
+          <div><dt>Result</dt><dd>An open-source, MIT-licensed engine that turns a long account list into a short, ranked list, with a dated, proof-backed reason to reach out to every account on it.</dd></div>
         </dl>
+        <a class="link" href="https://github.com/hiruni-jayasinghe/abm-signal-engine" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
 
-      <!-- Project 2 -->
+      <!-- Project 2 (Clay) -->
+      <article class="project">
+        <div class="project-head">
+          <span class="tag">Clay</span>
+          <h3>From AI Ark exports to a signal-qualified B2B company list</h3>
+        </div>
+        <ol class="steps">
+          <li>
+            <h5>Three company tables</h5>
+            <p>I exported three company lists from AI Ark and brought each one into Clay as its own table.</p>
+          </li>
+          <li>
+            <h5>Signal-qualified company table</h5>
+            <p>I ran several Claygent (Clay AI agent) columns over those companies to find buying signals, and built one final table of signal-qualified companies. I ran more Claygent columns inside that table too.</p>
+          </li>
+          <li>
+            <h5>B2B table</h5>
+            <p>Last, I built a B2B table that keeps only the companies that sell to businesses.</p>
+          </li>
+        </ol>
+        <dl class="facts">
+          <div><dt>Tools</dt><dd>AI Ark, Clay (free account), Claygent</dd></div>
+        </dl>
+        <div class="gallery">
+          <img src="assets/clay-workbook.jpg" alt="Clay workbook with the company tables" loading="lazy">
+          <img src="assets/clay-signals-techstack.jpg" alt="Signal-qualified company table" loading="lazy">
+          <img src="assets/clay-signals-revops.jpg" alt="Claygent signal columns" loading="lazy">
+          <img src="assets/clay-t1-b2b-check.jpg" alt="B2B check" loading="lazy">
+        </div>
+      </article>
+
+      <!-- Project 3 (waterfall) -->
       <article class="project">
         <div class="project-head">
           <span class="tag">Clay</span>
@@ -132,24 +155,6 @@
         </div>
       </article>
 
-      <!-- Project 3 -->
-      <article class="project">
-        <div class="project-head">
-          <span class="tag">AI agent</span>
-          <h3>Company Signal Scan: an AI buying-signal agent</h3>
-        </div>
-        <dl class="facts">
-          <div><dt>Goal</dt><dd>Replace slow manual research before a campaign with an agent that says whether a B2B company is showing buying signals right now.</dd></div>
-          <div><dt>Process</dt><dd>Built a Claude Code agent that checks hiring, funding, leadership changes, expansion, tool adoption and press. It only counts recent, verified signals and attaches a proof link to each one. Works on one company or a whole CSV.</dd></div>
-          <div><dt>Tools</dt><dd>Claude Code, Exa, GitHub</dd></div>
-          <div><dt>Result</dt><dd>A public, MIT-licensed tool I use to qualify lead lists before outreach. It found the 31 companies in project 1.</dd></div>
-        </dl>
-        <a class="link" href="https://github.com/hiruni-jayasinghe/company-signal-scan" target="_blank" rel="noopener">View on GitHub →</a>
-        <div class="gallery">
-          <img src="assets/signal-scan-repo.jpg" alt="company-signal-scan GitHub repository" loading="lazy">
-          <img src="assets/signal-scan-readme.jpg" alt="README listing the signals the agent checks" loading="lazy">
-        </div>
-      </article>
     </section>
 
     <!-- 4. SKILLS & TOOLS -->

@@ -50,64 +50,65 @@
       <article class="project">
         <div class="project-head">
           <span class="tag">Clay</span>
-          <h3>Finding and researching target companies in Clay</h3>
+          <h3>31 companies, each with a real reason to email them now</h3>
         </div>
         <dl class="facts">
-          <div><dt>Goal</dt><dd>Build a list of B2B companies that have a real reason to buy right now, and know enough about each one to write a relevant first email.</dd></div>
+          <div><dt>Goal</dt><dd>Most lead lists are just names. I wanted a short list of B2B companies that had a reason to buy right now, with enough detail on each one to write a first line that is true about them, not a template.</dd></div>
         </dl>
 
-        <h4 class="steps-title">How I built it, table by table</h4>
+        <h4 class="steps-title">What I did, and why</h4>
         <ol class="steps">
           <li>
-            <h5>Found the companies with my own signal agent</h5>
-            <p>Before opening Clay, I ran <strong>Company Signal Scan</strong>, the Claude Code agent I built (project 3), over a list of companies. It kept only companies with a recent buying signal, such as hiring for RevOps, a new senior leader, fast headcount growth or new funding, and saved a proof link for each one. It found <strong>31 companies</strong>, which I exported as <code>signal_qualified_companies.csv</code>.</p>
+            <h5>Started with buying signals, not with Clay</h5>
+            <p>A company with no reason to buy is a wasted email, however good the copy is. So before enriching anything, I ran <strong>Company Signal Scan</strong>, the agent I built (project 3), over the list. It kept a company only if it showed a recent signal, such as hiring for RevOps, a new senior leader, fast headcount growth or new funding, and it saved a proof link for each one. <strong>31 companies</strong> passed.</p>
             <div class="gallery">
               <img src="assets/clay-signals-techstack.jpg" alt="Signal Details and Proof Link columns from my signal agent, next to the Clay enrichments" loading="lazy">
             </div>
           </li>
           <li>
-            <h5>Brought everything into one Clay workbook</h5>
-            <p>The workbook has five tables: three account exports (<strong>T-1, T-2, T-3</strong>), the <strong>signal-qualified companies</strong> from step 1, and a <strong>People table</strong> for contacts. The overview shows which CSV feeds which table.</p>
+            <h5>Kept everything in one place</h5>
+            <p>The three account exports, the 31 signal companies and the contacts all sit in one Clay workbook. That way every contact can be traced back to its company and the signal behind it.</p>
             <div class="gallery">
               <img src="assets/clay-workbook.jpg" alt="Clay workbook overview: five CSV imports feeding five tables" loading="lazy">
             </div>
           </li>
           <li>
-            <h5>Checked that every account is B2B</h5>
-            <p>T-1, T-2 and T-3 hold 100 companies with their LinkedIn page, country, annual revenue and last funding date. A <strong>Claygent</strong> column reads each company and labels its business model. A formula turns that label into a simple <strong>Is B2B: Yes / No</strong> column, so anything that isn't B2B can be filtered out.</p>
+            <h5>Removed companies that don't fit</h5>
+            <p>The account exports held 100 companies, and not all of them sold to businesses. An AI column (<strong>Claygent</strong>) reads each company and labels its business model, and a formula turns that label into a plain <strong>Is B2B: Yes / No</strong>. Anything marked No drops out before any more work is spent on it.</p>
             <div class="gallery">
               <img src="assets/clay-t1-b2b-check.jpg" alt="T-1: firmographics, Claygent business model and Is B2B formula" loading="lazy">
               <img src="assets/clay-t2-b2b-check.jpg" alt="T-2: the same B2B check on a second account export" loading="lazy">
             </div>
           </li>
           <li>
-            <h5>Cleaned the company names and domains</h5>
-            <p>In the signal table, Clay's normalise actions tidy each company name and website domain, so every later lookup matches the right company. Employee count and company type sit next to them.</p>
+            <h5>Cleaned names and domains first</h5>
+            <p>A name like "Acme Inc." or a domain like "www.acme.io/" can make a later lookup match the wrong company. So I tidied every name and domain before any research ran, which keeps the results that follow tied to the right business.</p>
             <div class="gallery">
               <img src="assets/clay-signals-normalize.jpg" alt="Normalised company names and domains in the signal_qualified_companies table" loading="lazy">
             </div>
           </li>
           <li>
-            <h5>Researched each company</h5>
+            <h5>Found something to say to each one</h5>
+            <p>For each company I pulled four things a first email can actually use:</p>
             <ul class="enrich">
-              <li><strong>BuiltWith</strong> pulls the full website tech stack (for example 228 technologies), and a formula lists their names.</li>
-              <li><strong>Claygent: GTM Tools</strong> finds the sales and marketing tools they use, such as Salesforce, HubSpot or ZoomInfo.</li>
-              <li><strong>OpenAI: Fundraising Mention</strong> answers Y or N: is there news of the company raising money?</li>
-              <li><strong>Claygent: Top RevOps Signal</strong> writes the strongest reason to reach out, for example "Hiring for RevOps Analyst", "+21.8% YoY headcount" or "$525M financing".</li>
+              <li><strong>What their website runs on</strong> (BuiltWith). For one company that was 228 technologies.</li>
+              <li><strong>The sales tools they already pay for</strong>, such as Salesforce, HubSpot or ZoomInfo.</li>
+              <li><strong>Whether they have raised money recently</strong>, as a simple Yes or No.</li>
+              <li><strong>The single best reason to reach out</strong>, written as one short line, for example "Hiring for RevOps Analyst", "+21.8% YoY headcount" or "$525M financing".</li>
             </ul>
             <div class="gallery">
               <img src="assets/clay-signals-revops.jpg" alt="GTM Tools, Fundraising Mention and Top RevOps Signal columns" loading="lazy">
             </div>
           </li>
           <li>
-            <h5>Passed the companies on to find contacts</h5>
-            <p>The People table holds 65 contacts at these companies. Project 2 shows how I found and checked their emails.</p>
+            <h5>Handed over to contact finding</h5>
+            <p>I then found 65 decision-makers at these companies. Project 2 shows how I got and checked their emails.</p>
           </li>
         </ol>
 
         <dl class="facts">
           <div><dt>Tools</dt><dd>Company Signal Scan (my Claude Code agent), Clay, Claygent, BuiltWith, OpenAI, Clay formulas</dd></div>
-          <div><dt>Result</dt><dd>31 companies, each with a verified buying signal, a proof link, its tech stack and its GTM tools, so every first email can open with a real reason.</dd></div>
+          <div><dt>Result</dt><dd>31 companies, each with a proof-backed reason to reach out and a clear picture of the tools they use, so the first email can open with something true about them.</dd></div>
         </dl>
       </article>
 
